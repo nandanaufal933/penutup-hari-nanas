@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Malam, Nanas Sayang 🌙💌</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Twinkling Stars */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .star {
+            position: fixed;
+            background: #fef9c3;
+            border-radius: 9999px;
+            pointer-events: none;
+            animation: twinkle infinite ease-in-out;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        .float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.25); }
+            50% { box-shadow: 0 0 38px rgba(251, 191, 36, 0.55); }
+        }
+        .glow-card {
+            animation: pulseGlow 3.2s ease-in-out infinite;
+        }
+        .bubble-btn {
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+            transition: all 0.15s ease;
+        }
+        .bubble-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+        }
+        .coupon-dashed {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 0%);
+            background-position: bottom;
+            background-size: 12px 2px;
+            background-repeat: repeat-x;
+        }
+        .star-btn {
+            transition: transform 0.15s ease;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+        }
+        /* Shooting Star Animation */
+        @keyframes shootingStar {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(-35deg) scaleX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translate3d(-40px, 28px, 0) rotate(-35deg) scaleX(1);
+            }
+            35% {
+                opacity: 0;
+                transform: translate3d(-320px, 224px, 0) rotate(-35deg) scaleX(0.4);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(-320px, 224px, 0) rotate(-35deg) scaleX(0.4);
+            }
+        }
+        .shooting-star {
+            position: fixed;
+            width: 110px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(254, 240, 138, 0.95), rgba(254, 240, 138, 0));
+            border-radius: 9999px;
+            pointer-events: none;
+            filter: drop-shadow(0 0 6px #fef08a);
+            animation: shootingStar 7s ease-in-out infinite;
+        }
+        /* Smooth Staggered Card Reveal */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .reveal-item {
+            opacity: 0;
+            animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.25s; }
+        .delay-3 { animation-delay: 0.4s; }
+        .delay-4 { animation-delay: 0.55s; }
+        /* Click Sparkle Burst */
+        @keyframes popSparkle {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25); }
+        }
+        .sparkle-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 16px;
+            animation: popSparkle 0.75s ease-out forwards;
+        }
+        /* Soft Confetti Fall */
+        @keyframes nightFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+        }
+        .night-confetti {
+            position: fixed;
+            top: 0;
+            z-index: 9999;
+            pointer-events: none;
+            animation: nightFall linear forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- Starfield Container -->
+    <div id="stars-layer" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- ===================================================== -->
+    <!-- ENVELOPE INTRO SCREEN                                 -->
+    <!-- ===================================================== -->
+    <div id="envelope-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950/95 via-slate-950/95 to-slate-950">
+        <div class="relative max-w-md w-full text-center">
+            <div class="inline-block text-6xl sm:text-7xl mb-4 float-slow">🌙</div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+                Untuk Nanas Sayang 🍍
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 font-semibold mb-8 px-2">
+                Sebelum tidur malam ini, ada surat kecil dan kejutan penutup hari dari Nanda buat kamu.
+            </p>
+
+            <!-- Interactive Envelope Card -->
+            <button id="btn-open-letter" class="glow-card group w-full bg-gradient-to-br from-rose-400 via-pink-400 to-amber-300 p-1 rounded-[2rem] cursor-pointer transition-transform hover:scale-[1.02]">
+                <div class="bg-slate-900/95 rounded-[1.8rem] py-8 px-6 flex flex-col items-center justify-center gap-3">
+                    <span class="text-6xl group-hover:scale-110 transition-transform">💌</span>
+                    <span class="font-display text-xl font-bold text-amber-200">Buka Surat Malam Ini</span>
+                    <span class="text-xs font-bold text-pink-300 bg-pink-500/20 px-3 py-1 rounded-full border border-pink-400/30">
+                        Klik untuk mulai + musik pengantar tidur 🎶
+                    </span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MAIN NIGHT CONTENT                                    -->
+    <!-- ===================================================== -->
+    <main id="main-content" class="hidden relative z-10 max-w-2xl mx-auto px-4 py-6 sm:py-10 pb-24 space-y-6">
+
+        <!-- TOP BAR -->
+        <header class="reveal-item flex items-center justify-between gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl px-4 py-3">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🌙</span>
+                <div>
+                    <h2 class="font-display text-base sm:text-lg font-bold text-amber-200 leading-tight">Penutup Hari Bareng Nanas</h2>
+                    <p class="text-[11px] font-semibold text-slate-300">Jumat, 18 Desember 2026</p>
+                </div>
+            </div>
+            <button id="btn-toggle-music" class="px-3.5 py-1.5 rounded-full bg-amber-300/20 hover:bg-amber-300/30 border border-amber-300/40 text-amber-200 font-bold text-xs cursor-pointer transition-colors">
+                🎵 Musik
+            </button>
+        </header>
+
+        <!-- 1. SURAT PENGANTAR TIDUR -->
+        <section class="reveal-item delay-1 bg-slate-900/75 backdrop-blur-md border border-pink-300/30 rounded-[2rem] p-5 sm:p-7 shadow-2xl">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">💌</span>
+                <h3 class="font-display text-xl font-bold text-pink-200">Surat Pengantar Tidur</h3>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed font-medium bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10">
+                <p>Hallow, bagaimana hari ini, seneng? bahagia? makasih yaaah sudah menjadi menyenangkan hari ini, dari mulai makan bakmi sampe ke mcd, makasih banget ya</p>
+                <p>makasih sudah jadi pacar baiknya aku, makasih permen yupi nya juga, sering sering juga ya jajanin aku wkoowkow,</p>
+                <p>ooiya, aku selalu bangga sama kamu, untuk semua usaha kamu sampe hari ini, untuk semua harapan yang selalu kamu usahakan, dan untuk semua doa yang selalu kamu panjatkan, serta khususnya untuk bertahan di tahun ini, <span class="text-amber-200 font-bold">immmmmmmmm so proud of you!!</span></p>
+                <p class="text-right font-display text-amber-200 pt-2">— Dari Nanda 💛</p>
+            </div>
+        </section>
+
+        <!-- 2. RATING HARI INI -->
+        <section class="reveal-item delay-2 bg-slate-900/75 backdrop-blur-md border border-amber-300/30 rounded-[2rem] p-5 sm:p-7 shadow-2xl">
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-2xl">⭐</span>
+                <h3 class="font-display text-xl font-bold text-amber-200">Rating Momen Hari Ini</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 font-semibold mb-4">Kasih bintang buat setiap perjalanan kita tadi ya!</p>
+
+            <div id="rating-list" class="space-y-3 mb-5"></div>
+
+            <div>
+                <label for="nanas-note" class="block text-xs font-bold text-amber-200 mb-1.5">
+                    💬 Kesan / pesan Nanas untuk hari ini:
+                </label>
+                <textarea id="nanas-note" rows="3" placeholder="Tulis satu kalimat manis, momen paling favorit, atau apa aja buat Nanda..." class="w-full rounded-2xl bg-slate-950/70 border border-white/20 focus:border-amber-300 outline-none p-3.5 text-sm text-slate-100 placeholder-slate-500 font-medium resize-none"></textarea>
+            </div>
+        </section>
+
+        <!-- 3. KUPON SPESIAL -->
+        <section class="reveal-item delay-3 bg-slate-900/75 backdrop-blur-md border border-emerald-300/30 rounded-[2rem] p-5 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎟️</span>
+                    <h3 class="font-display text-xl font-bold text-emerald-200">Kupon Spesial Nanas</h3>
+                </div>
+                <span id="coupon-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+                    0 diklaim
+                </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 font-semibold mb-4">Klik kupon yang mau kamu klaim (boleh lebih dari satu!)</p>
+
+            <div id="coupon-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- 4. KIRIM JAWABAN KE NANDA -->
+        <section class="reveal-item delay-4 bg-gradient-to-br from-indigo-900/80 via-slate-900/85 to-pink-950/80 backdrop-blur-md border border-amber-200/40 rounded-[2rem] p-5 sm:p-7 shadow-2xl text-center">
+            <h3 class="font-display text-xl font-bold text-amber-200 mb-2">Kirim ke Nanda Biar Terbaca 📲</h3>
+            <p class="text-xs sm:text-sm text-slate-300 font-semibold mb-5">
+                Klik tombol di bawah untuk langsung mengirim semua rating, pesan, dan kupon pilihanmu ke WhatsApp Nanda.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="btn-send-wa" class="bubble-btn flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-display font-bold text-base cursor-pointer">
+                    💬 Kirim ke WhatsApp
+                </button>
+                <button id="btn-copy-summary" class="bubble-btn sm:w-auto py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-100 font-display font-bold text-sm cursor-pointer">
+                    📋 Salin Teks
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="bg-amber-200 text-slate-900 px-5 py-2.5 rounded-full shadow-2xl font-bold text-sm flex items-center gap-2">
+            <span id="toast-emoji">✨</span>
+            <span id="toast-text">Tersimpan!</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Data Rating Momen Hari Ini
+            const MOMENTS = [
+                { id: 'bakmi', emoji: '🍜', title: 'Cari Bakmi (13:00)', rating: 0 },
+                { id: 'ciwalk', emoji: '🎬', title: 'Avengers Doomsday di Ciwalk', rating: 0 },
+                { id: 'cizz', emoji: '🍰', title: 'Cheesecake', rating: 0 },
+                { id: 'armenti', emoji: '💼', title: 'Nemenin Nunggu Wawancara', rating: 0 },
+                { id: 'mcd', emoji: '🍔', title: 'McD / Makan Malam', rating: 0 }
+            ];
+
+            // Data Kupon Spesial
+            const COUPONS = [
+                { id: 'eskrim', emoji: '🍦', title: '1x Traktir Es Krim', desc: 'Bebas pilih rasa & tempat kapan aja!', claimed: false },
+                { id: 'peluk', emoji: '🤗', title: '1x Peluk Sepuasnya', desc: 'Berlaku buat ngilangin capek & kangen.', claimed: false },
+                { id: 'place', emoji: '🗺️', title: '1x Bebas Pilih Tempat Main', desc: 'Rencana kencan berikutnya Nanas yang tentuin.', claimed: false },
+                { id: 'curhat', emoji: '🎧', title: '1x Dengerin Cerita Full', desc: 'Nanda siap dengerin tanpa ngantuk & no skip.', claimed: false }
+            ];
+
+            // Generate Starfield
+            function createStars() {
+                const layer = document.getElementById('stars-layer');
+                for (let i = 0; i < 65; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'star';
+                    const size = 1.5 + Math.random() * 2.5;
+                    s.style.width = `${size}px`;
+                    s.style.height = `${size}px`;
+                    s.style.left = `${Math.random() * 100}%`;
+                    s.style.top = `${Math.random() * 100}%`;
+                    s.style.animationDuration = `${2.2 + Math.random() * 3.5}s`;
+                    s.style.animationDelay = `${Math.random() * 3}s`;
+                    layer.appendChild(s);
+                }
+                // Tambahkan 3 bintang jatuh lembut
+                const shootingPositions = [
+                    { top: '12%', left: '78%', delay: '0.8s', dur: '7.5s' },
+                    { top: '28%', left: '92%', delay: '3.6s', dur: '8.5s' },
+                    { top: '8%', left: '52%', delay: '5.8s', dur: '9s' }
+                ];
+                shootingPositions.forEach(p => {
+                    const st = document.createElement('div');
+                    st.className = 'shooting-star';
+                    st.style.top = p.top;
+                    st.style.left = p.left;
+                    st.style.animationDelay = p.delay;
+                    st.style.animationDuration = p.dur;
+                    layer.appendChild(st);
+                });
+            }
+
+            // Efek percikan bintang / hati di posisi klik
+            function spawnSparkles(x, y, emojis = ['✨', '💛', '⭐']) {
+                for (let i = 0; i < 6; i++) {
+                    const sp = document.createElement('span');
+                    sp.className = 'sparkle-burst';
+                    sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    sp.style.left = `${x}px`;
+                    sp.style.top = `${y}px`;
+                    const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+                    const dist = 28 + Math.random() * 34;
+                    sp.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    sp.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                    document.body.appendChild(sp);
+                    setTimeout(() => sp.remove(), 800);
+                }
+            }
+
+            // Confetti malam lembut saat amplop dibuka
+            function launchNightConfetti(count = 20) {
+                const emojis = ['✨', '🌙', '💛', '🍍', '⭐', '💕'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'night-confetti';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = `${Math.random() * 100}vw`;
+                    el.style.fontSize = `${14 + Math.random() * 14}px`;
+                    el.style.animationDuration = `${2 + Math.random() * 1.8}s`;
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4000);
+                }
+            }
+
+            // Toast Notification
+            let toastTimer = null;
+            function showToast(text, emoji = '✨') {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-text').textContent = text;
+                document.getElementById('toast-emoji').textContent = emoji;
+                toast.classList.remove('opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 2400);
+            }
+
+            // Soft Romantic Lullaby Music via Web Audio API
+            let audioCtx = null;
+            let musicTimer = null;
+            let isPlaying = false;
+            let noteIdx = 0;
+            // Progresi akor romantis lembut (Fmaj7 - Em7 - Dm7 - Cmaj7 style arpeggio)
+            const LULLABY = [
+                // Cmaj7
+                261.63, 329.63, 392.00, 493.88,
+                523.25, 493.88, 392.00, 329.63,
+                // Am7
+                220.00, 261.63, 329.63, 392.00,
+                440.00, 392.00, 329.63, 261.63,
+                // Fmaj7
+                174.61, 220.00, 261.63, 329.63,
+                349.23, 329.63, 261.63, 220.00,
+                // G6
+                196.00, 246.94, 293.66, 329.63,
+                392.00, 329.63, 293.66, 246.94
+            ];
+
+            function playNextNote() {
+                if (!audioCtx || !isPlaying) return;
+                const freq = LULLABY[noteIdx % LULLABY.length];
+                noteIdx++;
+                if (freq > 0) {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(freq * 2, now);
+
+                    const g2 = audioCtx.createGain();
+                    g2.gain.setValueAtTime(0.06, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.18, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+
+                    osc.connect(gain);
+                    osc2.connect(g2);
+                    g2.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc2.start(now);
+                    osc.stop(now + 1.7);
+                    osc2.stop(now + 1.7);
+                }
+            }
+
+            function startMusic() {
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    if (isPlaying) return;
+                    isPlaying = true;
+                    playNextNote();
+                    musicTimer = setInterval(playNextNote, 620);
+                    document.getElementById('btn-toggle-music').textContent = '🎵 Musik';
+                } catch (err) {
+                    console.warn('Audio gagal:', err);
+                }
+            }
+
+            function toggleMusic() {
+                if (isPlaying) {
+                    isPlaying = false;
+                    clearInterval(musicTimer);
+                    document.getElementById('btn-toggle-music').textContent = '🔇 Musik';
+                    showToast('Musik dimatikan', '🔇');
+                } else {
+                    startMusic();
+                    showToast('Musik pengantar tidur diputar', '🌙');
+                }
+            }
+
+            // Render Rating List
+            function renderRatings() {
+                const container = document.getElementById('rating-list');
+                container.innerHTML = '';
+                MOMENTS.forEach(m => {
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-white/5 border border-white/10';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">${m.emoji}</span>
+                            <span class="text-sm font-bold text-slate-100">${m.title}</span>
+                        </div>
+                        <div class="flex items-center gap-1 self-end sm:self-auto" data-id="${m.id}">
+                            ${[1, 2, 3, 4, 5].map(n => `
+                                <button type="button" data-star="${n}" class="star-btn text-2xl cursor-pointer ${n <= m.rating ? 'text-amber-300' : 'text-slate-600'}">
+                                    ★
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                    row.querySelectorAll('.star-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            m.rating = parseInt(btn.dataset.star, 10);
+                            spawnSparkles(e.clientX, e.clientY, ['⭐', '✨', '💛']);
+                            renderRatings();
+                        });
+                    });
+                    container.appendChild(row);
+                });
+            }
+
+            // Render Coupons
+            function renderCoupons() {
+                const grid = document.getElementById('coupon-grid');
+                grid.innerHTML = '';
+                const claimedCount = COUPONS.filter(c => c.claimed).length;
+                document.getElementById('coupon-count').textContent = `${claimedCount} diklaim`;
+
+                COUPONS.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                        c.claimed
+                            ? 'bg-emerald-500/20 border-emerald-400 shadow-lg'
+                            : 'bg-white/5 border-white/15 hover:border-amber-300/60'
+                    }`;
+                    btn.innerHTML = `
+                        <div class="flex items-start justify-between gap-2 pb-2 mb-2 coupon-dashed">
+                            <span class="text-3xl">${c.emoji}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                                c.claimed ? 'bg-emerald-400 text-slate-900' : 'bg-white/10 text-slate-300'
+                            }">
+                                ${c.claimed ? '✓ Diklaim' : 'Klaim'}
+                            </span>
+                        </div>
+                        <p class="font-display text-sm sm:text-base font-bold text-slate-100">${c.title}</p>
+                        <p class="text-xs text-slate-300 font-medium mt-0.5">${c.desc}</p>
+                    `;
+                    btn.addEventListener('click', (e) => {
+                        c.claimed = !c.claimed;
+                        if (c.claimed) {
+                            spawnSparkles(e.clientX, e.clientY, ['🎟️', '✨', '💚', '💕']);
+                            showToast(`Kupon "${c.title}" diklaim!`, '🎟️');
+                        }
+                        renderCoupons();
+                    });
+                    grid.appendChild(btn);
+                });
+            }
+
+            // Build Summary Text for WhatsApp / Copy
+            function buildSummaryText() {
+                const note = document.getElementById('nanas-note').value.trim();
+                const ratingLines = MOMENTS.map(m => {
+                    const stars = m.rating > 0 ? '⭐'.repeat(m.rating) : 'belum dirating';
+                    return `${m.emoji} ${m.title}: ${stars}`;
+                }).join('\n');
+
+                const claimedList = COUPONS.filter(c => c.claimed).map(c => `- ${c.emoji} ${c.title}`).join('\n');
+
+                return [
+                    '🌙 *Penutup Hari dari Nanas 🍍💕*',
+                    '',
+                    '*Rating Hari Ini:*',
+                    ratingLines,
+                    '',
+                    `*Pesan untuk Nanda:*\n${note || '(belum diisi)'}`,
+                    '',
+                    `*Kupon yang Diklaim:*\n${claimedList || '(belum ada yang diklaim)'}`,
+                    '',
+                    'Selamat tidur Nanda! 💛'
+                ].join('\n');
+            }
+
+            // Events
+            document.getElementById('btn-open-letter').addEventListener('click', () => {
+                document.getElementById('envelope-screen').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                startMusic();
+                launchNightConfetti(22);
+                showToast('Selamat membaca surat kecilnya, Nanas!', '💌');
+            });
+
+            document.getElementById('btn-toggle-music').addEventListener('click', toggleMusic);
+
+            document.getElementById('btn-send-wa').addEventListener('click', () => {
+                const text = buildSummaryText();
+                const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                window.open(url, '_blank');
+            });
+
+            document.getElementById('btn-copy-summary').addEventListener('click', () => {
+                const text = buildSummaryText();
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Ringkasan berhasil disalin! 📋', '✅');
+                } catch (err) {
+                    showToast('Gagal menyalin teks', '⚠️');
+                }
+                textarea.remove();
+            });
+
+            // Init
+            createStars();
+            renderRatings();
+            renderCoupons();
+            // Putar otomatis saat interaksi pertama (karena aturan browser)
+            document.addEventListener('click', function unlockAudio() {
+                if (!isPlaying) startMusic();
+                document.removeEventListener('click', unlockAudio);
+            }, { once: true });
+            // Coba putar otomatis saat halaman terbuka (jika browser mengizinkan)
+            startMusic();
+        })();
+    </script>
+</body>
+</html>
